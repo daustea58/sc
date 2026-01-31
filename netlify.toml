@@ -1,0 +1,35 @@
+# Netlify Configuration for Pre-built Static Site
+# Website ini sudah di-build, tidak perlu build lagi
+
+[build]
+  # Tidak ada build command karena sudah di-build
+  command = ""
+  
+  # Publish dari root directory
+  publish = "."
+
+# Redirect rules untuk React Router (SPA)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers untuk caching dan security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+# Cache static assets
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache audio files
+[[headers]]
+  for = "/music/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
